@@ -1,0 +1,5 @@
+openpyxl
+playwright
+pandas
+streamlit>=1.61
+pywin32; sys_platform == "win32"

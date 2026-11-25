@@ -1,0 +1,19 @@
+# robot's Chrome profile: saved logins / cookies - never share
+browser_profile/
+
+# saved website pages and screenshots (large)
+debug/*
+!debug/.keep
+
+# results, price history, typed expected rates
+output/
+
+# real setup file and backups (agreed rates). The template is shared instead.
+input/*.xlsx
+!input/Fox_Rate_Setup.template.xlsx
+~$*.xlsx
+
+__pycache__/
+*.pyc
+*.tmp
+.venv/

@@ -1,0 +1,33 @@
+"""Sample robot output for --test mode (copied from the 20 Oct 2026 manual sheet).
+Booking.com and MakeMyTrip prices are split into room price + tax, like the robot does."""
+
+SAMPLE_OFFERS = [
+    {'hotel': 'Jaffna', 'channel': 'Fox website', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'RO', 'price': 122.0, 'tax': None},
+    {'hotel': 'Jaffna', 'channel': 'Fox website', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'BB', 'price': 143.0, 'tax': None},
+    {'hotel': 'Jaffna', 'channel': 'Fox website', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'HB', 'price': 169.0, 'tax': None},
+    {'hotel': 'Jaffna', 'channel': 'Fox website', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'FB', 'price': 193.0, 'tax': None},
+    {'hotel': 'Kandy', 'channel': 'Fox website', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'RO', 'price': 122.0, 'tax': None},
+    {'hotel': 'Kandy', 'channel': 'Fox website', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'BB', 'price': 140.0, 'tax': None},
+    {'hotel': 'Kandy', 'channel': 'Fox website', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'HB', 'price': 187.0, 'tax': None},
+    {'hotel': 'Kandy', 'channel': 'Fox website', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'FB', 'price': 222.0, 'tax': None},
+    {'hotel': 'Jaffna', 'channel': 'Booking.com', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'RO', 'price': 117.0, 'tax': 38.0},
+    {'hotel': 'Jaffna', 'channel': 'Booking.com', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'BB', 'price': 145.0, 'tax': 47.0},
+    {'hotel': 'Kandy', 'channel': 'Booking.com', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'RO', 'price': 104.0, 'tax': 34.0},
+    {'hotel': 'Kandy', 'channel': 'Booking.com', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'BB', 'price': 119.0, 'tax': 39.0},
+    {'hotel': 'Jaffna', 'channel': 'Makemytrip.com', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'RO', 'price': 100.0, 'tax': 28.0},
+    {'hotel': 'Jaffna', 'channel': 'Makemytrip.com', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'BB', 'price': 124.0, 'tax': 35.0},
+    {'hotel': 'Kandy', 'channel': 'Makemytrip.com', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'RO', 'price': 97.0, 'tax': 27.0},
+    {'hotel': 'Kandy', 'channel': 'Makemytrip.com', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'BB', 'price': 122.0, 'tax': 34.0},
+    {'hotel': 'Jaffna', 'channel': 'Trip.com', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'RO', 'price': 124.0, 'tax': None},
+    {'hotel': 'Jaffna', 'channel': 'Trip.com', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'BB', 'price': 126.0, 'tax': None},
+    {'hotel': 'Kandy', 'channel': 'Trip.com', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'RO', 'price': 162.0, 'tax': None},
+    {'hotel': 'Kandy', 'channel': 'Trip.com', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'BB', 'price': 182.0, 'tax': None},
+    {'hotel': 'Jaffna', 'channel': 'Expedia.com', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'RO', 'price': 138.0, 'tax': None},
+    {'hotel': 'Jaffna', 'channel': 'Expedia.com', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'BB', 'price': 180.0, 'tax': None},
+    {'hotel': 'Kandy', 'channel': 'Expedia.com', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'RO', 'price': 154.0, 'tax': None},
+    {'hotel': 'Kandy', 'channel': 'Expedia.com', 'stay_date': '2026-12-14', 'room': 'Standard Double Room', 'meal_plan': 'BB', 'price': 182.0, 'tax': None},
+    {'hotel': 'Kandy', 'channel': 'Expedia.com', 'stay_date': '2026-12-14', 'room': 'Deluxe Twin Room with Panoramic Mountain View & Balcony', 'meal_plan': 'RO', 'price': 168.0, 'tax': None},
+    {'hotel': 'Kandy', 'channel': 'Expedia.com', 'stay_date': '2026-12-14', 'room': 'Deluxe Twin Room with Panoramic Mountain View & Balcony', 'meal_plan': 'BB', 'price': 196.0, 'tax': None},
+    {'hotel': 'Kandy', 'channel': 'Expedia.com', 'stay_date': '2026-12-14', 'room': 'Superior Room with Mountain Glimpse Views', 'meal_plan': 'RO', 'price': 179.0, 'tax': None},
+    {'hotel': 'Kandy', 'channel': 'Expedia.com', 'stay_date': '2026-12-14', 'room': 'Superior Room with Mountain Glimpse Views', 'meal_plan': 'BB', 'price': 226.0, 'tax': None},
+]

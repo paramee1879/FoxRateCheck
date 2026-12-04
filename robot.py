@@ -162,8 +162,15 @@ def read_booking(page):
         price_el = row.query_selector(".bui-price-display__value, .prco-valign-middle-helper")
         if not (room and price_el):
             continue
-        occ_el = row.query_selector(".hprt-table-cell-occupancy")
-        guests = re.search(r"(\d+)", occ_el.inner_text()) if occ_el else None
+        # number of guests this price is for. Booking.com writes it as text (Dec 2026):
+        # "Max. people: 2" or "Sleeps: 1 - 1 guests"; older pages had a number in the occupancy cell
+        row_txt = row.inner_text()
+        guests = (re.search(r"Max\.?\s*people:\s*(\d+)", row_txt, re.I)
+                  or re.search(r"Sleeps:\s*\d+\s*-\s*(\d+)", row_txt, re.I)
+                  or re.search(r"Sleeps:\s*(\d+)", row_txt, re.I))
+        if not guests:
+            occ_el = row.query_selector(".hprt-table-cell-occupancy")
+            guests = re.search(r"(\d+)", occ_el.inner_text()) if occ_el else None
         tax_el = row.query_selector(".prd-taxes-and-fees-under-price")
         cond_el = row.query_selector(".hprt-table-cell-conditions")
         cond = cond_el.inner_text() if cond_el else ""
@@ -528,12 +535,17 @@ def login():
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
         page.goto("https://www.trip.com/account/signin?locale=en-US")
         for u in ("https://www.expedia.com/Jaffna-Hotels-FOX-JAFFNA-By-Fox-Resorts.h17399149.Hotel-Information",
+                  "https://www.makemytrip.com/hotels-international/sri_lanka/kandy-hotels/fox_resorts_kandy-details.html",
                   "https://www.booking.com/hotel/lk/fox-resorts-jaffna.html"):
-            ctx.new_page().goto(u)
+            try:
+                ctx.new_page().goto(u, timeout=60000)
+            except Exception:
+                pass
         print("\nIn the Chrome window that opened:\n"
-              "  1. Trip.com tab: sign in (Google or email).\n"
-              "  2. Expedia tab: if you see 'Show us your human side', slide the arrow.\n"
-              "  3. Booking.com tab: accept cookies.\n"
+              "  1. Trip.com tab: sign in with email (skip if already signed in).\n"
+              "  2. Expedia tab: slide the arrow if asked, then sign in (email code).\n"
+              "  3. MakeMyTrip tab: if the page is empty, open makemytrip.com in that tab and log in.\n"
+              "  4. Booking.com tab: accept cookies.\n"
               "Then CLOSE the Chrome window. The robot remembers it.\n")
         while ctx.pages:
             try:

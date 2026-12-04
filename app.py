@@ -373,6 +373,19 @@ if stat_f == "Need checking":
     show_rows = show_rows[show_rows["STATUS"] == CHECK]
 elif stat_f == "No expected rate":
     show_rows = show_rows[show_rows["STATUS"] == TYPE]
+
+# room type: type to search, pick one or more (list follows the hotel / website chosen above)
+r1, r2 = st.columns([3.2, 2.8], vertical_alignment="center")
+# rooms already chosen stay in the list, so changing hotel / website never wipes the choice
+room_opts = [r for r in dict.fromkeys(list(st.session_state.get("room_f") or []) + list(show_rows["ROOM TYPE"])) if r]
+room_f = r1.multiselect("Room type", room_opts, placeholder="Search room type…  (e.g. twin, suite)",
+                        label_visibility="collapsed", key="room_f")
+guest_f = r2.segmented_control("Guests", ["All", "Single", "Double", "Triple"], default="All",
+                               label_visibility="collapsed", key="guest_f")
+if room_f:
+    show_rows = show_rows[show_rows["ROOM TYPE"].isin(room_f)]
+if guest_f and guest_f != "All":
+    show_rows = show_rows[show_rows["OCCUPANCY"] == guest_f]
 st.session_state.view_rows = list(show_rows.index)
 f4.download_button("Download Excel", to_excel(view), width="stretch", icon=":material/download:",
                    file_name=f"Fox_Rate_Check_{datetime.now():%Y-%m-%d_%H%M}.xlsx")
